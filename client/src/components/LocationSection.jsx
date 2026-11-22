@@ -5,6 +5,14 @@ import { useLang } from '../context/LanguageContext.jsx';
 import { useSettings } from '../context/SettingsContext.jsx';
 import { slow } from '../lib/motion.js';
 
+// SIZE OF THE MAP ON THE CONTACT PAGE (change these three lines to resize it)
+// Width: 'max-w-7xl' lines up with the top menu. Use 'max-w-4xl' to match the width of the message form.
+const MAP_WIDTH = 'max-w-7xl';
+// Height on phone, tablet (sm) and computer (lg). Bigger numbers = taller map.
+const MAP_HEIGHT = 'h-[24rem] sm:h-[28rem] lg:h-[32rem]';
+// Roundness of the corners.
+const MAP_RADIUS = 'rounded-[1.75rem] sm:rounded-[2.5rem]';
+
 const GOOGLE_MAPS = /^https:\/\/www\.google\.com\/maps/;
 
 // The pasted Google embed link, or a simple map made from the written address / coordinates.
@@ -24,7 +32,7 @@ export function directionsTarget(s) {
 }
 
 // Address, phone, email and hours on the left, the Google map on the right.
-// With bannerOnly the section is only the map, as wide as the screen (used on the Contact page).
+// With bannerOnly the section is only a large rounded map (used on the Contact page).
 // Everything comes from Admin > Business settings. Nothing is shown for empty fields.
 export default function LocationSection({ showPhoneEmail = true, showContactButton = true, headingTag = 'h2', bannerOnly = false }) {
   const { t, tr } = useLang();
@@ -36,22 +44,24 @@ export default function LocationSection({ showPhoneEmail = true, showContactButt
   if (bannerOnly) {
     if (!src) return null;
     return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={slow(0)}
-        className="mt-14 w-full bg-sand-100 dark:bg-stone-900"
-      >
-        <iframe
-          title={t('mapFrame')}
-          src={src}
-          loading="lazy"
-          allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
-          className="block h-[22rem] w-full border-0 sm:h-[28rem] lg:h-[34rem]"
-        />
-      </motion.div>
+      <div className={`mx-auto w-full ${MAP_WIDTH} px-4 pb-16 pt-12 sm:px-6 lg:px-8`}>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={slow(0)}
+          className={`overflow-hidden border border-sand-200 bg-sand-100 shadow-lg shadow-stone-900/10 dark:border-stone-800 dark:bg-stone-900 ${MAP_RADIUS}`}
+        >
+          <iframe
+            title={t('mapFrame')}
+            src={src}
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+            className={`block w-full border-0 ${MAP_HEIGHT}`}
+          />
+        </motion.div>
+      </div>
     );
   }
 
