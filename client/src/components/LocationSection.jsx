@@ -32,6 +32,7 @@ export function directionsTarget(s) {
 }
 
 // Address, phone, email and hours on the left, the Google map on the right.
+// On a small screen the map comes first and the details come after it.
 // With bannerOnly the section is only a large rounded map (used on the Contact page).
 // Everything comes from Admin > Business settings. Nothing is shown for empty fields.
 export default function LocationSection({ showPhoneEmail = true, showContactButton = true, headingTag = 'h2', bannerOnly = false }) {
@@ -117,12 +118,13 @@ export default function LocationSection({ showPhoneEmail = true, showContactButt
 
       <div className={`mt-8 grid items-center gap-8 lg:gap-12 ${hasLeft && src ? 'lg:grid-cols-2' : ''}`}>
         {hasLeft && (
+          // order-last: on a small screen the details go after the map. lg:order-none: on a wide screen they stay on the left.
           <motion.div
             initial={{ opacity: 0, x: -28 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={slow(0.1)}
-            className="space-y-6"
+            className="order-last space-y-6 lg:order-none"
           >
             {rows.map(({ icon: Icon, label, text, href }) => (
               <div key={label} className="flex items-start gap-4">

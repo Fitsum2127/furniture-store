@@ -41,8 +41,8 @@ export default function PromoBanner() {
         </div>
 
         {/* Fixed height: change h-52 / sm:h-60 / md:h-[280px] to make it taller or shorter */}
-        <div className="group h-52 overflow-hidden sm:h-60 md:h-[280px]">
-          <div className="h-full w-full transition-transform duration-[2200ms] ease-out group-hover:scale-105">
+        <div className="group order-first h-52 overflow-hidden sm:h-60 md:order-none md:h-[280px]">
+          <div className="h-full w-full order-first md:order-none transition-transform duration-[2200ms] ease-out group-hover:scale-105">
             <motion.img
               src={IMG}
               alt=""
